@@ -38,6 +38,13 @@
   table.list th { background: #f2f6fb; color: #124581; }
   .hidden { display: none; }
   .scroll { overflow-x: auto; }
+  #slotGrid { border: 1.5px solid #c9d4e0; border-radius: 9px; overflow: hidden; }
+  .sg-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 6px; padding: 9px 12px; }
+  .sg-row + .sg-row { border-top: 1px solid #e3eaf2; }
+  .sg-row .d { font-size: 14px; font-weight: 600; }
+  .sg-row label.ck { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 400; margin: 0; padding: 6px 10px; border: 1.5px solid #c9d4e0; border-radius: 8px; cursor: pointer; }
+  .sg-row label.ck:has(input:checked) { background: #124581; color: #fff; border-color: #124581; }
+  .sg-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: #124581; }
 </style>
 </head>
 <body>
@@ -67,28 +74,8 @@
       <select id="fMember" required>
         <option value="">— Chọn tên của anh/chị —</option>
       </select>
-      <div class="row2">
-        <div>
-          <label>Ngày thực hiện <span class="req">*</span></label>
-          <select id="fDay" required>
-            <option value="">— Chọn ngày —</option>
-            <option value="2026-12-07">Thứ 2 — 07/12/2026</option>
-            <option value="2026-12-08">Thứ 3 — 08/12/2026</option>
-            <option value="2026-12-09">Thứ 4 — 09/12/2026</option>
-            <option value="2026-12-10">Thứ 5 — 10/12/2026</option>
-            <option value="2026-12-11">Thứ 6 — 11/12/2026</option>
-            <option value="2026-12-12">Thứ 7 — 12/12/2026</option>
-          </select>
-        </div>
-        <div>
-          <label>Buổi <span class="req">*</span></label>
-          <select id="fSession" required>
-            <option value="">— Chọn buổi —</option>
-            <option value="Sáng">Sáng</option>
-            <option value="Chiều">Chiều</option>
-          </select>
-        </div>
-      </div>
+      <label>Các buổi đăng ký <span class="req">*</span> <span style="font-weight:400;color:#5b6b7c">(tích chọn một hoặc nhiều buổi)</span></label>
+      <div id="slotGrid"></div>
       <label>Số điện thoại</label>
       <input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="Để Văn phòng Đảng ủy tiện liên hệ (không bắt buộc)">
       <label>Ghi chú</label>
@@ -131,16 +118,18 @@ const MEMBERS = [
 ];
 let allRegs = [];
 
+const grid = document.getElementById("slotGrid");
+grid.innerHTML = DAYS.map(([d, label]) =>
+  `<div class="sg-row"><span class="d">${label}/2026</span>` +
+  `<label class="ck"><input type="checkbox" class="slotCk" value="${d}|Sáng"> Sáng</label>` +
+  `<label class="ck"><input type="checkbox" class="slotCk" value="${d}|Chiều"> Chiều</label></div>`
+).join("");
+
 const sel = document.getElementById("fMember");
-for (const g of ["Tổ trưởng", "Nhóm A", "Nhóm B"]) {
-  const og = document.createElement("optgroup");
-  og.label = g === "Tổ trưởng" ? "Tổ trưởng" : g + (g === "Nhóm A" ? " — Rà soát & giao nhận" : " — Số hóa & KTCL");
-  MEMBERS.filter(m => m.group === g).forEach((m, i) => {
-    const o = document.createElement("option");
-    o.value = m.name; o.textContent = m.name + " — " + m.unit.replace("Chi bộ ", "");
-    og.appendChild(o);
-  });
-  sel.appendChild(og);
+for (const m of MEMBERS) {
+  const o = document.createElement("option");
+  o.value = m.name; o.textContent = m.name;
+  sel.appendChild(o);
 }
 
 async function loadRegs() {
@@ -176,7 +165,7 @@ function renderMatrix() {
 }
 function renderAdmin() {
   if (!allRegs.length) { document.getElementById("adminBox").textContent = "Chưa có đăng ký nào."; return; }
-  const sorted = [...allRegs].sort((a,b) => (a.day + a.session + a.name).localeCompare(b.day + b.session + b.name));
+  const sorted = [...allRegs].sort((a,b) => (a.name + a.day + a.session).localeCompare(b.name + b.day + b.session, "vi"));
   let h = `<div style="font-size:13.5px;margin-bottom:6px">Tổng số: <b>${sorted.length}</b> đăng ký</div>`;
   h += '<table class="list"><tr><th>Ngày</th><th>Buổi</th><th>Họ tên</th><th>Nhóm</th><th>Chi bộ / Đơn vị</th><th>SĐT</th><th>Ghi chú</th></tr>';
   for (const x of sorted) {
@@ -191,24 +180,29 @@ document.getElementById("regForm").addEventListener("submit", async (e) => {
   const btn = document.getElementById("btnSubmit");
   const m = MEMBERS.find(x => x.name === document.getElementById("fMember").value);
   const phone = document.getElementById("fPhone").value.trim().replace(/[\s.]/g, "");
-  const day = document.getElementById("fDay").value;
-  const session = document.getElementById("fSession").value;
+  const picks = [...document.querySelectorAll(".slotCk:checked")].map(c => { const [day, session] = c.value.split("|"); return { day, session }; });
   const note = document.getElementById("fNote").value.trim();
   msg.className = "msg"; msg.textContent = "";
   if (!m) { msg.className = "msg err"; msg.textContent = "Anh/chị chọn tên trong danh sách Tổ công tác giúp."; return; }
   if (phone && !/^0\d{8,10}$/.test(phone)) { msg.className = "msg err"; msg.textContent = "Số điện thoại chưa đúng định dạng (bắt đầu bằng 0, 9–11 số). Anh/chị kiểm tra lại giúp."; return; }
-  if (allRegs.some(x => x.name === m.name && x.day === day && x.session === session)) {
-    msg.className = "msg err"; msg.textContent = "Anh/chị đã đăng ký buổi này rồi. Nếu cần đổi buổi, liên hệ đ/c Thư (Văn phòng Đảng ủy)."; return;
+  if (!picks.length) { msg.className = "msg err"; msg.textContent = "Anh/chị tích chọn ít nhất một buổi đăng ký."; return; }
+  const fresh = picks.filter(p => !allRegs.some(x => x.name === m.name && x.day === p.day && x.session === p.session));
+  const dup = picks.length - fresh.length;
+  if (!fresh.length) {
+    msg.className = "msg err"; msg.textContent = "Các buổi đã chọn đều đã được đăng ký trước đó. Nếu cần đổi buổi, liên hệ đ/c Thư (Văn phòng Đảng ủy)."; return;
   }
   btn.disabled = true; btn.textContent = "Đang gửi…";
   try {
-    const rec = { name: m.name, group: m.group, unit: m.unit, phone, day, session, note, ts: Date.now() };
-    const r = await fetch(URL_REG, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    allRegs.push(rec); renderSlots(); if (isAdmin) { renderMatrix(); renderAdmin(); }
-    const dl = (DAYS.find(d => d[0] === day) || ["", day])[1];
+    for (const p of fresh) {
+      const rec = { name: m.name, group: m.group, unit: m.unit, phone, day: p.day, session: p.session, note, ts: Date.now() };
+      const r = await fetch(URL_REG, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      allRegs.push(rec);
+    }
+    renderSlots(); if (isAdmin) { renderMatrix(); renderAdmin(); }
+    const txt = fresh.map(p => { const dl = (DAYS.find(d => d[0] === p.day) || ["", p.day])[1]; return dl + " (" + p.session.toLowerCase() + ")"; }).join(", ");
     msg.className = "msg ok";
-    msg.textContent = `Đã ghi nhận đăng ký của ${m.name} (${m.group}) — ${dl}, buổi ${session}. Anh/chị vui lòng liên hệ đ/c Thư (Văn phòng Đảng ủy) để nhận hồ sơ và phối hợp thực hiện.`;
+    msg.textContent = `Đã ghi nhận ${fresh.length} buổi đăng ký của ${m.name}: ${txt}.` + (dup ? ` (${dup} buổi đã có từ trước nên không ghi trùng.)` : "") + " Anh/chị vui lòng liên hệ đ/c Thư (Văn phòng Đảng ủy) để nhận hồ sơ và phối hợp thực hiện.";
     e.target.reset();
   } catch (err) {
     msg.className = "msg err"; msg.textContent = "Gửi đăng ký chưa thành công (lỗi kết nối). Anh/chị thử lại sau ít phút hoặc liên hệ đ/c Thư (Văn phòng Đảng ủy).";
