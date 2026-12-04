@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Đăng ký thời gian số hóa hồ sơ đảng viên — Trường ĐH Kinh tế, ĐH Huế</title>
+<title>Đăng ký thời gian số hóa hồ sơ đảng viên — Tổ công tác, Trường ĐH Kinh tế, ĐH Huế</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #eef2f7; color: #1c2733; padding: 16px 12px 40px; }
   .wrap { max-width: 560px; margin: 0 auto; }
+  .wrap.wide { max-width: 860px; }
   .card { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(18,69,129,.12); padding: 20px 18px; margin-bottom: 14px; }
   .head { background: #124581; color: #fff; border-radius: 14px; padding: 20px 18px; margin-bottom: 14px; }
   .head h1 { font-size: 19px; line-height: 1.35; font-weight: 800; }
@@ -36,10 +37,11 @@
   table.list th, table.list td { border: 1px solid #dbe3ec; padding: 6px 7px; text-align: left; }
   table.list th { background: #f2f6fb; color: #124581; }
   .hidden { display: none; }
+  .scroll { overflow-x: auto; }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="wrap">
   <div class="head">
     <div class="org">ĐẢNG BỘ TRƯỜNG ĐẠI HỌC KINH TẾ — ĐẠI HỌC HUẾ</div>
     <h1>Đăng ký thời gian thực hiện số hóa hồ sơ đảng viên</h1>
@@ -49,40 +51,22 @@
     <div>🗓 <b>Thời gian:</b> Từ ngày 07/12 đến ngày 12/12/2026</div>
     <div>📍 <b>Địa điểm:</b> Tầng 2, dãy nhà 3 tầng, Đại học Huế (số 3 Lê Lợi)</div>
     <div>🖨 <b>Số lượng thiết bị:</b> 01–02 máy</div>
-    <div style="margin-top:8px">Do số lượng máy hạn chế, kính đề nghị quý Thầy/Cô đăng ký thời gian thực hiện số hóa để Văn phòng Đảng ủy bố trí lịch; đồng thời liên hệ <b>đ/c Thư (tại Văn phòng Đảng ủy)</b> để nhận hồ sơ và phối hợp thực hiện.</div>
+    <div style="margin-top:8px">Do số lượng máy hạn chế, đề nghị các thành viên <b>Tổ công tác số hóa hồ sơ đảng viên</b> đăng ký thời gian thực hiện theo lịch bố trí trên để Văn phòng Đảng ủy và Tổ trưởng sắp xếp lịch trực; đồng thời liên hệ <b>đ/c Thư (tại Văn phòng Đảng ủy)</b> để nhận hồ sơ và phối hợp thực hiện.</div>
   </div>
 
   <div class="card">
     <h2>Tình hình đăng ký</h2>
     <div id="slotBox">Đang tải…</div>
-    <div class="note">Số liệu cập nhật trực tiếp — Thầy/Cô nên chọn ngày/buổi còn ít người đăng ký để tránh chờ máy.</div>
+    <div class="note">Số liệu cập nhật trực tiếp theo số thành viên đã đăng ký từng ngày/buổi.</div>
   </div>
 
   <div class="card" id="formCard">
     <h2>Phiếu đăng ký</h2>
     <form id="regForm">
-      <label>Họ và tên <span class="req">*</span></label>
-      <input id="fName" required autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
-      <label>Chi bộ / Đơn vị <span class="req">*</span></label>
-      <select id="fUnit" required>
-        <option value="">— Chọn chi bộ / đơn vị —</option>
-        <option>Chi bộ Phòng Tổ chức – Hành chính</option>
-        <option>Chi bộ Phòng Kế hoạch – Tài chính</option>
-        <option>Chi bộ Phòng Đào tạo & Hỗ trợ người học</option>
-        <option>Chi bộ Phòng Khoa học – Công nghệ – Hợp tác quốc tế</option>
-        <option>Chi bộ Phòng Khảo thí – Đảm bảo chất lượng</option>
-        <option>Chi bộ Phòng Truyền thông và Tuyển sinh</option>
-        <option>Chi bộ Khoa Quản trị kinh doanh</option>
-        <option>Chi bộ Khoa Kế toán – Tài chính</option>
-        <option>Chi bộ Khoa Marketing và Thương mại</option>
-        <option>Chi bộ Khoa Kinh tế và Phát triển</option>
-        <option>Chi bộ Khoa Kinh tế chính trị</option>
-        <option>Chi bộ Khoa Hệ thống thông tin kinh tế</option>
-        <option>Chi bộ Sinh viên</option>
-        <option value="other">Đơn vị khác (ghi rõ ở phần ghi chú)</option>
+      <label>Thành viên Tổ công tác <span class="req">*</span></label>
+      <select id="fMember" required>
+        <option value="">— Chọn tên của anh/chị —</option>
       </select>
-      <label>Số điện thoại <span class="req">*</span></label>
-      <input id="fPhone" required inputmode="tel" autocomplete="tel" placeholder="Ví dụ: 0905xxxxxx">
       <div class="row2">
         <div>
           <label>Ngày thực hiện <span class="req">*</span></label>
@@ -105,17 +89,21 @@
           </select>
         </div>
       </div>
+      <label>Số điện thoại</label>
+      <input id="fPhone" inputmode="tel" autocomplete="tel" placeholder="Để Văn phòng Đảng ủy tiện liên hệ (không bắt buộc)">
       <label>Ghi chú</label>
-      <textarea id="fNote" rows="2" placeholder="Không bắt buộc"></textarea>
+      <textarea id="fNote" rows="2" placeholder="Ví dụ: bận giảng dạy buổi sáng thứ 3 (không bắt buộc)"></textarea>
       <button type="submit" id="btnSubmit">Gửi đăng ký</button>
       <div class="msg" id="formMsg"></div>
     </form>
   </div>
 
   <div class="card hidden" id="adminCard">
-    <h2>Danh sách đã đăng ký (quản lý)</h2>
-    <div id="adminBox">Đang tải…</div>
-    <div class="note">Trang quản lý chỉ dành cho Văn phòng Đảng ủy / Tổ công tác — vui lòng không chia sẻ đường dẫn có mã quản lý.</div>
+    <h2>Bảng trực theo thành viên (quản lý)</h2>
+    <div id="matrixBox" class="scroll">Đang tải…</div>
+    <h2 style="margin-top:18px">Danh sách đăng ký chi tiết</h2>
+    <div id="adminBox" class="scroll">Đang tải…</div>
+    <div class="note">Trang quản lý chỉ dành cho Văn phòng Đảng ủy / Tổ trưởng — vui lòng không chia sẻ đường dẫn có mã quản lý. Ô trong bảng trực: S = buổi sáng, C = buổi chiều, S+C = cả ngày.</div>
   </div>
 </div>
 
@@ -124,14 +112,43 @@ const DB = "https://so-hoa-dang-vien-default-rtdb.asia-southeast1.firebasedataba
 const ROOM = "f39f6e05f044e161ccf6a4e28a367e324f49ff608959280af311a6e0b325d533";
 const URL_REG = DB + "/rooms/" + ROOM + "/registrations.json";
 const DAYS = [["2026-12-07","Thứ 2 — 07/12"],["2026-12-08","Thứ 3 — 08/12"],["2026-12-09","Thứ 4 — 09/12"],["2026-12-10","Thứ 5 — 10/12"],["2026-12-11","Thứ 6 — 11/12"],["2026-12-12","Thứ 7 — 12/12"]];
+const MEMBERS = [
+  { name: "Hầu Nguyễn Anh Thư", group: "Tổ trưởng", unit: "Văn phòng Đảng ủy" },
+  { name: "Hoàng Thị Kim Tuyến", group: "Nhóm A", unit: "Chi bộ Phòng Tổ chức – Hành chính" },
+  { name: "Cái Thị Thanh Lâm", group: "Nhóm A", unit: "Chi bộ Phòng Khảo thí – Bảo đảm chất lượng giáo dục" },
+  { name: "Trần Hà Thành Trung", group: "Nhóm A", unit: "Chi bộ Phòng Kế hoạch – Tài chính" },
+  { name: "Nguyễn Ánh Dương", group: "Nhóm A", unit: "Chi bộ Khoa Quản trị kinh doanh" },
+  { name: "Nguyễn Ngọc Thủy", group: "Nhóm A", unit: "Chi bộ Khoa Kế toán – Tài chính" },
+  { name: "Phan Vũ Quang", group: "Nhóm B", unit: "Chi bộ Phòng Truyền thông và Tuyển sinh" },
+  { name: "Nguyễn Thị Vĩnh Hằng", group: "Nhóm B", unit: "Chi bộ Khoa Kinh tế và Phát triển" },
+  { name: "Đặng Thị Yến", group: "Nhóm B", unit: "Chi bộ Khoa Hệ thống thông tin kinh tế" },
+  { name: "Nguyễn Thế Thìn", group: "Nhóm B", unit: "Chi bộ Khoa Kinh tế chính trị" },
+  { name: "Trần Thị Hoài", group: "Nhóm B", unit: "Chi bộ Khoa Marketing và Thương mại" },
+  { name: "Lâm Hoàng My", group: "Nhóm B", unit: "Chi bộ Phòng Khoa học, Công nghệ và Hợp tác quốc tế" },
+  { name: "Nguyễn Thị Ngọc Tú", group: "Nhóm B", unit: "Chi bộ Sinh viên" },
+  { name: "Phạm Thị Thùy Trang", group: "Nhóm B", unit: "Chi bộ Sinh viên" },
+  { name: "Nguyễn Trạch Công", group: "Nhóm B", unit: "Chi bộ Sinh viên" }
+];
 let allRegs = [];
+
+const sel = document.getElementById("fMember");
+for (const g of ["Tổ trưởng", "Nhóm A", "Nhóm B"]) {
+  const og = document.createElement("optgroup");
+  og.label = g === "Tổ trưởng" ? "Tổ trưởng" : g + (g === "Nhóm A" ? " — Rà soát & giao nhận" : " — Số hóa & KTCL");
+  MEMBERS.filter(m => m.group === g).forEach((m, i) => {
+    const o = document.createElement("option");
+    o.value = m.name; o.textContent = m.name + " — " + m.unit.replace("Chi bộ ", "");
+    og.appendChild(o);
+  });
+  sel.appendChild(og);
+}
 
 async function loadRegs() {
   const r = await fetch(URL_REG);
   const j = await r.json();
   allRegs = j ? Object.values(j) : [];
   renderSlots();
-  if (isAdmin) renderAdmin();
+  if (isAdmin) { renderMatrix(); renderAdmin(); }
 }
 function renderSlots() {
   let h = '<table class="slots"><tr><th>Ngày</th><th>Sáng</th><th>Chiều</th></tr>';
@@ -143,15 +160,28 @@ function renderSlots() {
   document.getElementById("slotBox").innerHTML = h + "</table>";
 }
 const isAdmin = new URLSearchParams(location.search).get("quanly") === "HCE-SoHoa-2026";
-if (isAdmin) document.getElementById("adminCard").classList.remove("hidden");
+if (isAdmin) { document.getElementById("adminCard").classList.remove("hidden"); document.getElementById("wrap").classList.add("wide"); }
+function renderMatrix() {
+  let h = '<table class="list"><tr><th>Thành viên</th><th>Nhóm</th>' + DAYS.map(d => `<th>${d[1].split(" — ")[1]}</th>`).join("") + "</tr>";
+  for (const m of MEMBERS) {
+    h += `<tr><td><b>${m.name}</b></td><td>${m.group}</td>`;
+    for (const [d] of DAYS) {
+      const ss = allRegs.filter(x => x.name === m.name && x.day === d).map(x => x.session);
+      const cell = ss.length === 2 ? "S+C" : ss[0] === "Sáng" ? "S" : ss[0] === "Chiều" ? "C" : "—";
+      h += `<td style="text-align:center">${cell}</td>`;
+    }
+    h += "</tr>";
+  }
+  document.getElementById("matrixBox").innerHTML = h + "</table>";
+}
 function renderAdmin() {
   if (!allRegs.length) { document.getElementById("adminBox").textContent = "Chưa có đăng ký nào."; return; }
   const sorted = [...allRegs].sort((a,b) => (a.day + a.session + a.name).localeCompare(b.day + b.session + b.name));
   let h = `<div style="font-size:13.5px;margin-bottom:6px">Tổng số: <b>${sorted.length}</b> đăng ký</div>`;
-  h += '<table class="list"><tr><th>Ngày</th><th>Buổi</th><th>Họ tên</th><th>Chi bộ / Đơn vị</th><th>SĐT</th><th>Ghi chú</th></tr>';
+  h += '<table class="list"><tr><th>Ngày</th><th>Buổi</th><th>Họ tên</th><th>Nhóm</th><th>Chi bộ / Đơn vị</th><th>SĐT</th><th>Ghi chú</th></tr>';
   for (const x of sorted) {
     const dl = (DAYS.find(d => d[0] === x.day) || ["", x.day])[1];
-    h += `<tr><td>${dl}</td><td>${x.session}</td><td>${x.name}</td><td>${x.unit}</td><td>${x.phone}</td><td>${x.note || ""}</td></tr>`;
+    h += `<tr><td>${dl}</td><td>${x.session}</td><td>${x.name}</td><td>${x.group || ""}</td><td>${x.unit || ""}</td><td>${x.phone || ""}</td><td>${x.note || ""}</td></tr>`;
   }
   document.getElementById("adminBox").innerHTML = h + "</table>";
 }
@@ -159,34 +189,33 @@ document.getElementById("regForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const msg = document.getElementById("formMsg");
   const btn = document.getElementById("btnSubmit");
-  const name = document.getElementById("fName").value.trim();
-  const unitSel = document.getElementById("fUnit");
-  const unit = unitSel.value === "other" ? "Đơn vị khác" : unitSel.value;
+  const m = MEMBERS.find(x => x.name === document.getElementById("fMember").value);
   const phone = document.getElementById("fPhone").value.trim().replace(/[\s.]/g, "");
   const day = document.getElementById("fDay").value;
   const session = document.getElementById("fSession").value;
   const note = document.getElementById("fNote").value.trim();
   msg.className = "msg"; msg.textContent = "";
-  if (!/^0\d{8,10}$/.test(phone)) { msg.className = "msg err"; msg.textContent = "Số điện thoại chưa đúng định dạng (bắt đầu bằng 0, 9–11 số). Thầy/Cô kiểm tra lại giúp."; return; }
-  if (allRegs.some(x => x.phone === phone && x.day === day && x.session === session)) {
-    msg.className = "msg err"; msg.textContent = "Số điện thoại này đã đăng ký cho buổi đã chọn. Nếu cần đổi buổi, Thầy/Cô liên hệ đ/c Thư (Văn phòng Đảng ủy)."; return;
+  if (!m) { msg.className = "msg err"; msg.textContent = "Anh/chị chọn tên trong danh sách Tổ công tác giúp."; return; }
+  if (phone && !/^0\d{8,10}$/.test(phone)) { msg.className = "msg err"; msg.textContent = "Số điện thoại chưa đúng định dạng (bắt đầu bằng 0, 9–11 số). Anh/chị kiểm tra lại giúp."; return; }
+  if (allRegs.some(x => x.name === m.name && x.day === day && x.session === session)) {
+    msg.className = "msg err"; msg.textContent = "Anh/chị đã đăng ký buổi này rồi. Nếu cần đổi buổi, liên hệ đ/c Thư (Văn phòng Đảng ủy)."; return;
   }
   btn.disabled = true; btn.textContent = "Đang gửi…";
   try {
-    const rec = { name, unit, phone, day, session, note, ts: Date.now() };
+    const rec = { name: m.name, group: m.group, unit: m.unit, phone, day, session, note, ts: Date.now() };
     const r = await fetch(URL_REG, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    allRegs.push(rec); renderSlots(); if (isAdmin) renderAdmin();
+    allRegs.push(rec); renderSlots(); if (isAdmin) { renderMatrix(); renderAdmin(); }
     const dl = (DAYS.find(d => d[0] === day) || ["", day])[1];
     msg.className = "msg ok";
-    msg.textContent = `Đã ghi nhận đăng ký của ${name} — ${dl}, buổi ${session}. Thầy/Cô vui lòng liên hệ đ/c Thư (Văn phòng Đảng ủy) để nhận hồ sơ và phối hợp thực hiện.`;
+    msg.textContent = `Đã ghi nhận đăng ký của ${m.name} (${m.group}) — ${dl}, buổi ${session}. Anh/chị vui lòng liên hệ đ/c Thư (Văn phòng Đảng ủy) để nhận hồ sơ và phối hợp thực hiện.`;
     e.target.reset();
   } catch (err) {
-    msg.className = "msg err"; msg.textContent = "Gửi đăng ký chưa thành công (lỗi kết nối). Thầy/Cô thử lại sau ít phút hoặc liên hệ đ/c Thư (Văn phòng Đảng ủy).";
+    msg.className = "msg err"; msg.textContent = "Gửi đăng ký chưa thành công (lỗi kết nối). Anh/chị thử lại sau ít phút hoặc liên hệ đ/c Thư (Văn phòng Đảng ủy).";
   }
   btn.disabled = false; btn.textContent = "Gửi đăng ký";
 });
-loadRegs().catch(() => { document.getElementById("slotBox").textContent = "Chưa tải được số liệu đăng ký — Thầy/Cô vẫn gửi đăng ký bình thường."; });
+loadRegs().catch(() => { document.getElementById("slotBox").textContent = "Chưa tải được số liệu đăng ký — vẫn gửi đăng ký bình thường."; });
 </script>
 </body>
 </html>
