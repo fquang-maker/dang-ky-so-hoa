@@ -100,21 +100,21 @@ const ROOM = "f39f6e05f044e161ccf6a4e28a367e324f49ff608959280af311a6e0b325d533";
 const URL_REG = DB + "/rooms/" + ROOM + "/registrations.json";
 const DAYS = [["2026-12-07","Thứ 2 — 07/12"],["2026-12-08","Thứ 3 — 08/12"],["2026-12-09","Thứ 4 — 09/12"],["2026-12-10","Thứ 5 — 10/12"],["2026-12-11","Thứ 6 — 11/12"],["2026-12-12","Thứ 7 — 12/12"]];
 const MEMBERS = [
-  { name: "Hầu Nguyễn Anh Thư", group: "Tổ trưởng", unit: "Văn phòng Đảng ủy" },
-  { name: "Hoàng Thị Kim Tuyến", group: "Nhóm A", unit: "Chi bộ Phòng Tổ chức – Hành chính" },
-  { name: "Cái Thị Thanh Lâm", group: "Nhóm A", unit: "Chi bộ Phòng Khảo thí – Bảo đảm chất lượng giáo dục" },
-  { name: "Trần Hà Thành Trung", group: "Nhóm A", unit: "Chi bộ Phòng Kế hoạch – Tài chính" },
-  { name: "Nguyễn Ánh Dương", group: "Nhóm A", unit: "Chi bộ Khoa Quản trị kinh doanh" },
-  { name: "Nguyễn Ngọc Thủy", group: "Nhóm A", unit: "Chi bộ Khoa Kế toán – Tài chính" },
-  { name: "Phan Vũ Quang", group: "Nhóm B", unit: "Chi bộ Phòng Truyền thông và Tuyển sinh" },
-  { name: "Nguyễn Thị Vĩnh Hằng", group: "Nhóm B", unit: "Chi bộ Khoa Kinh tế và Phát triển" },
-  { name: "Đặng Thị Yến", group: "Nhóm B", unit: "Chi bộ Khoa Hệ thống thông tin kinh tế" },
-  { name: "Nguyễn Thế Thìn", group: "Nhóm B", unit: "Chi bộ Khoa Kinh tế chính trị" },
-  { name: "Trần Thị Hoài", group: "Nhóm B", unit: "Chi bộ Khoa Marketing và Thương mại" },
-  { name: "Lâm Hoàng My", group: "Nhóm B", unit: "Chi bộ Phòng Khoa học, Công nghệ và Hợp tác quốc tế" },
-  { name: "Nguyễn Thị Ngọc Tú", group: "Nhóm B", unit: "Chi bộ Sinh viên" },
-  { name: "Phạm Thị Thùy Trang", group: "Nhóm B", unit: "Chi bộ Sinh viên" },
-  { name: "Nguyễn Trạch Công", group: "Nhóm B", unit: "Chi bộ Sinh viên" }
+  { name: "Hầu Nguyễn Anh Thư", unit: "Văn phòng Đảng ủy" },
+  { name: "Hoàng Thị Kim Tuyến", unit: "Chi bộ Phòng Tổ chức – Hành chính" },
+  { name: "Cái Thị Thanh Lâm", unit: "Chi bộ Phòng Khảo thí – Bảo đảm chất lượng giáo dục" },
+  { name: "Trần Hà Thành Trung", unit: "Chi bộ Phòng Kế hoạch – Tài chính" },
+  { name: "Nguyễn Ánh Dương", unit: "Chi bộ Khoa Quản trị kinh doanh" },
+  { name: "Nguyễn Ngọc Thủy", unit: "Chi bộ Khoa Kế toán – Tài chính" },
+  { name: "Phan Vũ Quang", unit: "Chi bộ Phòng Truyền thông và Tuyển sinh" },
+  { name: "Nguyễn Thị Vĩnh Hằng", unit: "Chi bộ Khoa Kinh tế và Phát triển" },
+  { name: "Đặng Thị Yến", unit: "Chi bộ Khoa Hệ thống thông tin kinh tế" },
+  { name: "Nguyễn Thế Thìn", unit: "Chi bộ Khoa Kinh tế chính trị" },
+  { name: "Trần Thị Hoài", unit: "Chi bộ Khoa Marketing và Thương mại" },
+  { name: "Lâm Hoàng My", unit: "Chi bộ Phòng Khoa học, Công nghệ và Hợp tác quốc tế" },
+  { name: "Nguyễn Thị Ngọc Tú", unit: "Chi bộ Sinh viên" },
+  { name: "Phạm Thị Thùy Trang", unit: "Chi bộ Sinh viên" },
+  { name: "Nguyễn Trạch Công", unit: "Chi bộ Sinh viên" }
 ];
 let allRegs = [];
 
@@ -151,9 +151,9 @@ function renderSlots() {
 const isAdmin = new URLSearchParams(location.search).get("quanly") === "HCE-SoHoa-2026";
 if (isAdmin) { document.getElementById("adminCard").classList.remove("hidden"); document.getElementById("wrap").classList.add("wide"); }
 function renderMatrix() {
-  let h = '<table class="list"><tr><th>Thành viên</th><th>Nhóm</th>' + DAYS.map(d => `<th>${d[1].split(" — ")[1]}</th>`).join("") + "</tr>";
+  let h = '<table class="list"><tr><th>Thành viên</th>' + DAYS.map(d => `<th>${d[1].split(" — ")[1]}</th>`).join("") + "</tr>";
   for (const m of MEMBERS) {
-    h += `<tr><td><b>${m.name}</b></td><td>${m.group}</td>`;
+    h += `<tr><td><b>${m.name}</b></td>`;
     for (const [d] of DAYS) {
       const ss = allRegs.filter(x => x.name === m.name && x.day === d).map(x => x.session);
       const cell = ss.length === 2 ? "S+C" : ss[0] === "Sáng" ? "S" : ss[0] === "Chiều" ? "C" : "—";
@@ -167,10 +167,10 @@ function renderAdmin() {
   if (!allRegs.length) { document.getElementById("adminBox").textContent = "Chưa có đăng ký nào."; return; }
   const sorted = [...allRegs].sort((a,b) => (a.name + a.day + a.session).localeCompare(b.name + b.day + b.session, "vi"));
   let h = `<div style="font-size:13.5px;margin-bottom:6px">Tổng số: <b>${sorted.length}</b> đăng ký</div>`;
-  h += '<table class="list"><tr><th>Ngày</th><th>Buổi</th><th>Họ tên</th><th>Nhóm</th><th>Chi bộ / Đơn vị</th><th>SĐT</th><th>Ghi chú</th></tr>';
+  h += '<table class="list"><tr><th>Ngày</th><th>Buổi</th><th>Họ tên</th><th>Chi bộ / Đơn vị</th><th>SĐT</th><th>Ghi chú</th></tr>';
   for (const x of sorted) {
     const dl = (DAYS.find(d => d[0] === x.day) || ["", x.day])[1];
-    h += `<tr><td>${dl}</td><td>${x.session}</td><td>${x.name}</td><td>${x.group || ""}</td><td>${x.unit || ""}</td><td>${x.phone || ""}</td><td>${x.note || ""}</td></tr>`;
+    h += `<tr><td>${dl}</td><td>${x.session}</td><td>${x.name}</td><td>${x.unit || ""}</td><td>${x.phone || ""}</td><td>${x.note || ""}</td></tr>`;
   }
   document.getElementById("adminBox").innerHTML = h + "</table>";
 }
@@ -194,7 +194,7 @@ document.getElementById("regForm").addEventListener("submit", async (e) => {
   btn.disabled = true; btn.textContent = "Đang gửi…";
   try {
     for (const p of fresh) {
-      const rec = { name: m.name, group: m.group, unit: m.unit, phone, day: p.day, session: p.session, note, ts: Date.now() };
+      const rec = { name: m.name, unit: m.unit, phone, day: p.day, session: p.session, note, ts: Date.now() };
       const r = await fetch(URL_REG, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rec) });
       if (!r.ok) throw new Error("HTTP " + r.status);
       allRegs.push(rec);
